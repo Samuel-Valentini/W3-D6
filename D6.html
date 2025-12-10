@@ -170,9 +170,15 @@
 
       /* ESERCIZIO 9
          Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che l'utente lo clicca
+         CAMBIATO in ogni volta che parte la funzione
         */
 
-      const makeItClickable = function () {};
+      const makeItClickable = function () {
+        const h1 = document.querySelector("h1");
+        h1.innerText = h1.innerText.slice(0, -1);
+      };
+
+      makeItClickable();
 
       /* ESERCIZIO 10
          Crea una funzione che, al click sul footer, riveli l'URL del link interno come contenuto di un alert()
@@ -203,7 +209,14 @@
         Crea una funzione che cambi il colore del h2 con id "changeMyColor" con un colore random ad ogni click ricevuto
       */
 
-      const changeColorWithRandom = function () {};
+      const changeColorWithRandom = function () {
+        const randomColor = () => Math.floor(Math.random() * 256);
+        console.log(randomColor());
+        const changingH2 = document.querySelector("#changeMyColor");
+        changingH2.style.color = "rgb(" + randomColor() + "," + randomColor() + "," + randomColor() + ")";
+      };
+
+      changeColorWithRandom();
     </script>
   </body>
 </html>
