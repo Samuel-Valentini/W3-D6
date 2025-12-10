@@ -170,7 +170,7 @@
 
       /* ESERCIZIO 9
          Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che l'utente lo clicca
-         CAMBIATO in ogni volta che parte la funzione
+         CAMBIATO: in ogni volta che parte la funzione
         */
 
       const makeItClickable = function () {
@@ -211,7 +211,6 @@
 
       const changeColorWithRandom = function () {
         const randomColor = () => Math.floor(Math.random() * 256);
-        console.log(randomColor());
         const changingH2 = document.querySelector("#changeMyColor");
         changingH2.style.color = "rgb(" + randomColor() + "," + randomColor() + "," + randomColor() + ")";
       };
