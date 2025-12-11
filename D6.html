@@ -76,8 +76,8 @@
     </footer>
     <script>
       /* ESERCIZIO 1
-         Scrivi una funzione per cambiare il titolo della pagina in qualcos'altro
-      */
+               Scrivi una funzione per cambiare il titolo della pagina in qualcos'altro
+            */
       console.dir(document);
 
       const changeTitle = function () {
@@ -88,8 +88,8 @@
       changeTitle();
 
       /* ESERCIZIO 2
-         Scrivi una funzione per aggiungere al titolo della pagina una classe "myHeading"
-      */
+               Scrivi una funzione per aggiungere al titolo della pagina una classe "myHeading"
+            */
 
       const addClassToTitle = function () {
         const titleh1 = document.querySelector("h1");
@@ -99,8 +99,8 @@
       addClassToTitle();
 
       /* ESERCIZIO 3
-         Scrivi una funzione che cambi il testo dei p figli di un div
-        */
+               Scrivi una funzione che cambi il testo dei p figli di un div
+              */
 
       const changePcontent = function () {
         const divpchild = document.querySelectorAll("div p");
@@ -110,8 +110,8 @@
       changePcontent();
 
       /* ESERCIZIO 4
-         Scrivi una funzione che cambi la proprietà href di ogni link (tranne quello nel footer) con il valore https://www.google.com
-        */
+               Scrivi una funzione che cambi la proprietà href di ogni link (tranne quello nel footer) con il valore https://www.google.com
+              */
 
       const changeUrls = function () {
         const a = document.querySelectorAll("a:not(footer a)");
@@ -121,8 +121,8 @@
       changeUrls();
 
       /* ESERCIZIO 5
-         Scrivi una funzione che aggiunga un nuovo elemento lista alla seconda lista non ordinata
-      */
+               Scrivi una funzione che aggiunga un nuovo elemento lista alla seconda lista non ordinata
+            */
 
       const addToTheSecond = function () {
         const secondUlLi = document.querySelector("#secondList");
@@ -134,8 +134,8 @@
       addToTheSecond();
 
       /* ESERCIZIO 6
-         Scrivi una funzione che aggiunga un paragrafo al primo div
-      */
+               Scrivi una funzione che aggiunga un paragrafo al primo div
+            */
 
       const addParagraph = function () {
         const newP = document.createElement("p");
@@ -147,8 +147,8 @@
       addParagraph();
 
       /* ESERCIZIO 7
-         Scrivi una funzione che faccia scomparire la prima lista non ordinata
-      */
+               Scrivi una funzione che faccia scomparire la prima lista non ordinata
+            */
 
       const hideFirstUl = function () {
         const firstList = document.querySelector("#firstList");
@@ -158,8 +158,8 @@
       hideFirstUl();
 
       /* ESERCIZIO 8
-         Scrivi una funzione che renda verde il background di ogni lista non ordinata
-        */
+               Scrivi una funzione che renda verde il background di ogni lista non ordinata
+              */
 
       const paintItGreen = function () {
         const ul = document.querySelectorAll("ul");
@@ -169,50 +169,146 @@
       paintItGreen();
 
       /* ESERCIZIO 9
-         Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che l'utente lo clicca
-         CAMBIATO: in ogni volta che parte la funzione
-        */
+               Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che l'utente lo clicca
+              */
 
       const makeItClickable = function () {
         const h1 = document.querySelector("h1");
-        h1.innerText = h1.innerText.slice(0, -1);
+        h1.onclick = function () {
+          h1.innerText = h1.innerText.slice(0, -1);
+        };
       };
 
       makeItClickable();
 
       /* ESERCIZIO 10
-         Crea una funzione che, al click sul footer, riveli l'URL del link interno come contenuto di un alert()
-        */
+               Crea una funzione che, al click sul footer, riveli l'URL del link interno come contenuto di un alert()
+              */
 
-      const revealFooterLink = function () {};
+      const revealFooterLink = function () {
+        const footer = document.querySelector("footer");
+        footer.onclick = function () {
+          const a = document.querySelector("a");
+          window.alert(a.href);
+        };
+      };
+
+      revealFooterLink();
 
       /* ESERCIZIO 11
-         Crea una funzione che crei una tabella nell'elemento con id "tableArea".
-         La tabella avrà 5 elementi e questa struttura: immagine, nome prodotto, quantità, prezzo
-      */
+               Crea una funzione che crei una tabella nell'elemento con id "tableArea".
+               La tabella avrà 5 elementi e questa struttura: immagine, nome prodotto, quantità, prezzo
+            */
 
-      const generateTable = function () {};
+      const elements = [
+        { immagine: "img", "nome-prodotto": "gino", quantità: 100, prezzo: "35€" },
+        { immagine: "img1", "nome-prodotto": "gino1", quantità: 10, prezzo: "45€" },
+        { immagine: "img2", "nome-prodotto": "gino2", quantità: 1000, prezzo: "65€" },
+        { immagine: "img3", "nome-prodotto": "gino3", quantità: 50, prezzo: "85€" },
+        { immagine: "img4", "nome-prodotto": "gino4", quantità: 20, prezzo: "15€" },
+      ];
+
+      const generateTable = function () {
+        tableArea = document.querySelector("#tableArea");
+        const table = document.createElement("table");
+        tableArea.appendChild(table);
+        const caption = document.createElement("caption");
+        caption.innerText = "Tabella generata in automatico";
+        const thead = document.createElement("thead");
+        table.appendChild(caption);
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.innerText = "immagine";
+        const th1 = document.createElement("th");
+        th1.innerText = "nome prodotto";
+        const th2 = document.createElement("th");
+        th2.innerText = "quantità";
+        const th3 = document.createElement("th");
+        th3.innerText = "prezzo";
+
+        tr.appendChild(th);
+        tr.appendChild(th1);
+        tr.appendChild(th2);
+        tr.appendChild(th3);
+        thead.appendChild(tr);
+        table.appendChild(thead);
+
+        const generateRow = function () {
+          elements.forEach((obj) => {
+            const trg = document.createElement("tr");
+            const td0 = document.createElement("td");
+            const td1 = document.createElement("td");
+            const td2 = document.createElement("td");
+            const td3 = document.createElement("td");
+
+            td0.innerText = obj.immagine;
+            td1.innerText = obj["nome-prodotto"];
+            td2.innerText = obj.quantità;
+            td3.innerText = obj.prezzo;
+
+            trg.append(td0, td1, td2, td3);
+            table.appendChild(trg);
+          });
+        };
+
+        generateRow();
+      };
+
+      generateTable();
 
       /* ESERCIZIO 12
-         Crea una funzione che aggiunga una riga alla tabella precedentemente creata e fornisca i dati necessari come parametri
-      */
+               Crea una funzione che aggiunga una riga alla tabella precedentemente creata e fornisca i dati necessari come parametri
+            */
 
-      const addRow = function () {};
+      const newRow = [{ immagine: "img5", "nome-prodotto": "gino5", quantità: 1005, prezzo: "355€" }];
+
+      const addRow = function () {
+        newRow.forEach((obj) => {
+          const table = document.querySelector("table");
+          const trg = document.createElement("tr");
+          const td0 = document.createElement("td");
+          const td1 = document.createElement("td");
+          const td2 = document.createElement("td");
+          const td3 = document.createElement("td");
+
+          td0.innerText = obj.immagine;
+          td1.innerText = obj["nome-prodotto"];
+          td2.innerText = obj.quantità;
+          td3.innerText = obj.prezzo;
+
+          trg.append(td0, td1, td2, td3);
+          table.appendChild(trg);
+        });
+      };
+
+      addRow();
 
       /* ESERCIZIO 14
-        Crea una funzione che nasconda le immagini della tabella quando eseguita
-      */
+              Crea una funzione che nasconda le immagini della tabella quando eseguita
+            */
 
-      const hideAllImages = function () {};
+      const hideAllImages = function () {
+        const firstColumn = document.querySelectorAll("tr td:first-of-type");
+        const firstColumnTitle = document.querySelector("tr th:first-of-type");
+        firstColumnTitle.style.display = "none";
+        firstColumn.forEach((data) => {
+          data.style.display = "none";
+        });
+      };
+
+      hideAllImages();
 
       /* EXTRA ESERCIZIO 15
-        Crea una funzione che cambi il colore del h2 con id "changeMyColor" con un colore random ad ogni click ricevuto
-      */
+              Crea una funzione che cambi il colore del h2 con id "changeMyColor" con un colore random ad ogni click ricevuto
+            */
 
       const changeColorWithRandom = function () {
         const randomColor = () => Math.floor(Math.random() * 256);
         const changingH2 = document.querySelector("#changeMyColor");
-        changingH2.style.color = "rgb(" + randomColor() + "," + randomColor() + "," + randomColor() + ")";
+        changingH2.style.cursor = "pointer";
+        changingH2.onclick = function () {
+          changingH2.style.color = "rgb(" + randomColor() + "," + randomColor() + "," + randomColor() + ")";
+        };
       };
 
       changeColorWithRandom();
